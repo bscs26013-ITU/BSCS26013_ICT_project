@@ -43,3 +43,16 @@ What I did: I gave the prompt "You are an assistant whose job is to answer quest
 context  of the PDF given, and search it for the answer of (What is deep learning? and explain a method of it), 
 if the answer is not in the PDF, reply (Suffecient info wasnt found), The answer should be under
 50 words and should use simple plain english."
+
+Task 9: Create three indexes with different chunk settings
+What I did: creted 3 indexes named bscs26013-chunk500,bscs26013-chun200, & bscs26013-chunk700 and
+uploaded all of them to pinecone 
+Settings: chunk_size:500 chunk_overlap:50,chunk_size:200 chunk_overlap:20,chunk_size:700 chunk_overlap:70
+respectively
+Result:All indexes in pinecone dashboard
+
+Task 10: Test all three indexes with the same question
+What I did: Changed the index and ran the chatbot for each index, and created a report
+Problems and fixes: Chatbot showed error since Api requests were at limit, so had to make new api key
+Settings: Question: What is deep learning, and its methods?
+Result: All give different answers
