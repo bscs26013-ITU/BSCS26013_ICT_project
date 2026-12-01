@@ -1,0 +1,45 @@
+Task 1: Create your Github repository
+What I did: Went to github,and created a repository named BSCS26013_ICT_project, and added
+a readme file 
+Settings: Choose visibility:public, Add README:On, Add.gitignore:No .gitignore, Add license:No license 
+Problems and fixes: None
+Result: Repository was created with name "BSCS26013_ICT_project"
+
+Task 3: Create a Groq account and get an API key
+What I did: Signed up on groq ,and tried to obtain API key
+Problems and fixes: groq didn't give deveploper access so wasn't able to create my own api, so 
+had to take api from someone else
+Result: API created successfully.
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Signed up at pinecone,chose the free plan, and created an API key
+Settings: default
+Problems and fixes: None
+Result: Generated new api key
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+What I did: Signed up at Cloudfare,chose the free plan, and created an API key, and copied it along
+with the Account ID
+Settings: default
+Problems and fixes: None
+Result: Generated new api key, and account id
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploade a notebook in colab, saved it to drive, renmaed it to
+bscs26013_ICT_Lab13.ipynb, and modifid it.
+Problems and fixes: None
+Result: It worked succesfully
+
+Task 7: Pass the PDF and create embeddings
+What I did: Uploaded the provided PDF, extracted its text, split it into chunks and uploaded the
+chunks to Pinecone.
+Settings: chunk_size=500, chunk_overlap=50, index = bscs26013-chunk500
+Problems and fixes: got error due to "too many requests" on cloudfare, so created new account on 
+cloudfare and replaced previous with new credentials
+Result: 1253 chunks created and uploaded to pinecone
+
+Task 8: Write your own system prompt
+What I did: I gave the prompt "You are an assistant whose job is to answer questions within the 
+context  of the PDF given, and search it for the answer of (What is deep learning? and explain a method of it), 
+if the answer is not in the PDF, reply (Suffecient info wasnt found), The answer should be under
+50 words and should use simple plain english."
