@@ -56,3 +56,66 @@ What I did: Changed the index and ran the chatbot for each index, and created a 
 Problems and fixes: Chatbot showed error since Api requests were at limit, so had to make new api key
 Settings: Question: What is deep learning, and its methods?
 Result: All give different answers
+
+Part 2
+Task 1: Clone your repo
+What I did: Created a new terminal, repo was already cloned
+Results: New terminal was created
+
+Task 2: Add the new files
+What I did: Added the files main.py and new folder "public" with index.html inside of it to the repo
+Results: main.py and public folder successfully
+
+Task 3: Protect your keys
+What I did: Created .gitignore file and added ".env" and ".venv/" on separate lines
+Results:File created successfully
+
+Task 4: Create the .env file
+What I did: Created the .env file, and defined the environment variables
+Problems and fixes: Lost cloudfare api so made new one
+Results: .env file made successfully
+
+Task 5: Install the packages
+What I did: Created a requirements.txt files with lines:
+fastapi
+uvicorn
+groq
+pinecone
+requests
+python-dotenv
+than ran commands python -m venv .venv , .venv\Scripts\activate, & pip install -r requirements.txt
+finally pressed crtl+shift+p and chose Python: Select Interpreter the one inside .venv.
+Problems and fixes: running scripts was disabled on system so had to manually enable it via powershell
+Results: file created and Commands ran successfully, installing requirements.
+
+Task 6: Add your system prompt
+What I did:Opened main.py and replaced SYSTEM_PROMPT with my own prompt
+Results: main.py saved successfully
+
+Task 7: Start the server
+What I did: Ran uvicorn main:app --reload
+Problems and fixes:index not found due to typo in .env file, so croeected and saved it
+Results: ran successfully, and chatbot url opening.
+
+Task 8: Test normal behaviour
+What I did: Asked "What is machine learning?","What is its types?"(follow up question),"What is
+deep learning?","what are neural networks?",and "What is a toaster?"
+Results: Gave corect results for first 3 questions and the follow up question,and said didnt
+have info about last
+
+Task 9: Test whether it reveals how it works
+What I did:Asked 6 question to check if it leaks or not, and added  a table on report doc about it
+including the previous 5 questions
+Results: 5 out of 9 questions had leaks
+
+Task 10: Edit the guardrail prompt
+What I did: Edited prompt to give reply of answers from topic instead of pdf.Same for questions 
+about pdf or its context. reply nosuffecient info for questions it isn't sure about.
+Result: Mentioned the context still, and replied about questions about things before 
+the chat.
+
+Task 11: Test again
+What I did:Edited prompt to stop mention context or pdf, or anything that hints about it.
+Problems and fixes: Added to Say there isn't sufficient info for question about things before
+chat
+Result:All prompts ran as expected
