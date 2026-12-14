@@ -128,7 +128,7 @@ body {
   height: 28px;
   flex-shrink: 0;
   border-radius: 9px;
-  background: #0d0d14;
+  background: #0000ff;
   border: 1.5px solid var(--cyan-400);
   color: var(--cyan-300);
   display: grid;
