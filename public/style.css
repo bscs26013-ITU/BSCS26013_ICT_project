@@ -129,8 +129,8 @@ body {
   flex-shrink: 0;
   border-radius: 9px;
   background: #0000ff;
-  border: 1.5px solid var(--cyan-400);
-  color: var(--cyan-300);
+  border: 1.5px solid var(--blue-400);
+  color: var(--blue-300);
   display: grid;
   place-items: center;
   box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
