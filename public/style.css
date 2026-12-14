@@ -296,6 +296,7 @@ body {
   padding: 32px 26px;
   border-radius: 22px;
   background: linear-gradient(160deg, rgba(20, 20, 30, 0.94) 0%, rgba(12, 12, 18, 0.96) 100%);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-cyan);
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -440,6 +441,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
   max-width: min(76%, 560px);
 }
 
@@ -458,6 +460,7 @@ body {
   line-height: 1.52;
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .msg-row.user .msg-bubble {
@@ -751,6 +754,12 @@ body {
   }
   50% {
     transform: translateY(-4px);
+  }
+}
+
+@media (hover: none) {
+  .copy-btn {
+    opacity: 1;
   }
 }
 

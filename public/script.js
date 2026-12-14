@@ -63,7 +63,7 @@ function renderWelcomeState() {
   badge.textContent = "DP PENGUIN";
 
   const heading = document.createElement("h2");
-  heading.textContent = "ask the deep learning assistant";
+  heading.textContent = "ask the smart deep learning assistant";
 
   const description = document.createElement("p");
   description.textContent =
@@ -107,20 +107,39 @@ function createCopyButton(getText) {
     const text = getText();
     if (!text) return;
 
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = "Copied!";
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = "Copy";
-        btn.classList.remove("copied");
-      }, 1600);
-    } catch {
-      btn.textContent = "Copy failed";
-      setTimeout(() => {
-        btn.textContent = "Copy";
-      }, 1600);
+    let copied = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
     }
+
+    if (!copied) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        helper.remove();
+      }
+    }
+
+    btn.textContent = copied ? "Copied!" : "Copy failed";
+    btn.classList.toggle("copied", copied);
+    setTimeout(() => {
+      btn.textContent = "Copy";
+      btn.classList.remove("copied");
+    }, 1600);
   });
 
   return btn;
@@ -230,11 +249,14 @@ async function sendMessage() {
     }
 
     const data = await response.json();
-    typing.bubble.textContent = data.answer ?? "No response received.";
+    const answer = typeof data.answer === "string" ? data.answer.trim() : "";
+    typing.bubble.removeAttribute("aria-label");
+    typing.bubble.textContent = answer || "No response received.";
     typing.time.textContent = formatTime();
     typing.meta.appendChild(createCopyButton(() => typing.bubble.textContent));
   } catch (error) {
     typing.row.classList.add("error");
+    typing.bubble.removeAttribute("aria-label");
     typing.bubble.textContent = `ugh, something broke: ${error.message}`;
     typing.time.textContent = formatTime();
   } finally {
@@ -252,14 +274,20 @@ formEl.addEventListener("submit", (event) => {
 inputEl.addEventListener("input", autoResizeInput);
 
 inputEl.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
     sendMessage();
   }
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && document.activeElement !== inputEl && !event.metaKey && !event.ctrlKey && !event.altKey) {
+  const active = document.activeElement;
+  const isEditing =
+    active instanceof HTMLInputElement ||
+    active instanceof HTMLTextAreaElement ||
+    (active && active.isContentEditable);
+
+  if (event.key === "/" && !isEditing && !event.metaKey && !event.ctrlKey && !event.altKey) {
     event.preventDefault();
     inputEl.focus();
   }
