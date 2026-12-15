@@ -121,4 +121,9 @@ chat
 Result:All prompts ran as expected
 
 Lab 15:
-I asked Anti gravity to make 
+I asked Anti gravity to make a clean and playful looking website. I then told it use a penguin
+siloheutte as an avatar, and use the color cyan and black. the website wasnt showing at first so
+I told anitgravity to attach the new made files to main after which it worked.
+I then manually changed the Word PDF assistant with DP penguin. I also manually changed the 
+subtitle, and the colour to black in place of white, and the told anitgravity to make a background
+pattern matching it.
