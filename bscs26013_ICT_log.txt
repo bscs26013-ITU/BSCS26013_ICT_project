@@ -119,3 +119,6 @@ What I did:Edited prompt to stop mention context or pdf, or anything that hints 
 Problems and fixes: Added to Say there isn't sufficient info for question about things before
 chat
 Result:All prompts ran as expected
+
+Lab 15:
+I asked Anti gravity to make 
